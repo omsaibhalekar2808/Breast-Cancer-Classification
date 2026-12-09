@@ -35,13 +35,13 @@ The project explores tumor measurements and classifies samples into two categori
 
 The standalone Python script trains the following algorithms:
 
-- Logistic Regression
+- Logistic Regression (LR)
 - Support Vector Machine (SVM)
-- Random Forest
+- Random Forest (RF)
 - K-Nearest Neighbors (KNN)
-- Decision Tree
+- Decision Tree (DT)
 
-The current Streamlit application uses Logistic Regression. The standalone script currently compares Logistic Regression and SVM.
+The current Streamlit application uses Logistic Regression, while the standalone Python script evaluates and compares Logistic Regression and Support Vector Machine.
 
 ## 📊 Dataset Information
 
@@ -58,8 +58,8 @@ The current Streamlit application uses Logistic Regression. The standalone scrip
 
 ### Target Classes
 
-- B (0): Benign
-- M (1): Malignant
+- 🟢 B (0): Benign
+- 🔴 M (1): Malignant
 
 ## ⚙️ Machine Learning Workflow
 
@@ -86,21 +86,21 @@ The current Streamlit application uses Logistic Regression. The standalone scrip
 
 ## 🖥️ Application Modules
 
-### Overview
+### 🏠 Overview
 
 Displays dataset information, classification categories, and model accuracy.
 
-### Data Analysis
+### 📊 Data Analysis
 
-Provides dataset previews, diagnosis distribution, correlation analysis, and feature distribution.
+Provides dataset previews, missing value analysis, diagnosis distribution, correlation analysis, and feature distribution.
 
-### Model Training
+### 🤖 Model Training
 
-Displays model performance metrics and confusion matrix visualizations.
+Displays model performance metrics, accuracy visualizations, and confusion matrices.
 
-### Prediction
+### 🔮 Prediction
 
-Allows users to explore model predictions using dataset samples or manually entered feature values.
+Allows users to explore model predictions using dataset samples or manually entered feature values for educational demonstrations.
 
 ## 📁 Project Structure
 
@@ -108,35 +108,43 @@ Allows users to explore model predictions using dataset samples or manually ente
 Breast-Cancer-Classification/
 ├── app.py
 ├── project.py
-├── data.csv
 ├── requirements.txt
 ├── README.md
-├── LICENSE
 ├── .gitignore
 └── screenshots/
+    ├── overview.png
+    ├── data-analysis.png
+    ├── model-training.png
+    └── prediction.png
 ```
+
+Note: The `data.csv` file is required to run the application but is not included in this repository.
 
 ## 🚀 Installation and Usage
 
-### Install dependencies
+### 1. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Run the Streamlit application
+### 2. Prepare the Dataset
+
+- Obtain the dataset from its original source.
+- Rename the dataset to `data.csv`.
+- Place it in the same directory as `app.py` and `project.py`.
+
+### 3. Run the Streamlit Application
 
 ```bash
 streamlit run app.py
 ```
 
-### Run the standalone machine learning script
+### 4. Run the Standalone Machine Learning Script
 
 ```bash
 python project.py
 ```
-
-Ensure that the dataset is available as `data.csv` in the project directory.
 
 ## 📸 Screenshots
 
@@ -158,25 +166,43 @@ Ensure that the dataset is available as `data.csv` in the project directory.
 
 ## 🔮 Future Improvements
 
-- Integrate additional models into the Streamlit application
+- Integrate additional machine learning models into the Streamlit application
 - Hyperparameter tuning
 - Cross-validation
 - ROC curve and AUC visualization
 - Improved preprocessing pipeline
+- Prevent data leakage during preprocessing
+- Improved user interface
 - Cloud deployment
 
 ## 📚 Dataset Source
 
-The dataset structure is consistent with the Wisconsin Diagnostic Breast Cancer dataset.
+The dataset structure is consistent with the Wisconsin Diagnostic Breast Cancer (WDBC) dataset.
 
-The exact source and redistribution permissions must be verified before publishing the dataset.
+Reference: [UCI Breast Cancer Wisconsin (Diagnostic) Dataset](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic)
+
+The exact source of the dataset used in this project and its redistribution permissions have not yet been verified.
+
+Therefore, the `data.csv` file is not included in this repository.
+
+Users must obtain the dataset separately and place it in the project directory before running the application.
 
 ## ⚠️ Disclaimer
 
-This project is developed for educational and research purposes only. It is not clinically validated and must not be used for medical diagnosis, treatment decisions, or as a substitute for professional medical advice.
+This project is developed for educational and research purposes only.
+
+The machine learning model is not clinically validated and must not be used for medical diagnosis, treatment decisions, or as a substitute for professional medical advice.
+
+Model predictions and probabilities are intended solely for machine learning demonstrations.
 
 ## 📄 License
 
-The original project code is intended to be released under the MIT License once the LICENSE file is added.
+A software license has not yet been added to this repository.
+
+The original project code is intended to be released under the MIT License in the future.
 
 Third-party datasets are subject to their respective licensing terms.
+
+## ⭐ Support
+
+If you find this project useful, consider giving the repository a star on GitHub.
