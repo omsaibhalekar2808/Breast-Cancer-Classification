@@ -24,6 +24,3 @@ env/
 # Operating system files
 .DS_Store
 Thumbs.db
-
-# Dataset - remove this entry only after verifying redistribution rights
-data.csv

@@ -17,7 +17,8 @@ The project explores tumor measurements and classifies samples into two categori
 - Confusion matrix visualization
 - Interactive classification demonstration
 - Prediction probability visualization
-- Manual feature input and dataset sample selection
+- Manual feature input
+- Dataset sample selection
 
 ## 🛠️ Technology Stack
 
@@ -33,7 +34,7 @@ The project explores tumor measurements and classifies samples into two categori
 
 ## 🤖 Machine Learning Algorithms
 
-The standalone Python script trains the following algorithms:
+The standalone Python script trains the following machine learning algorithms:
 
 - Logistic Regression (LR)
 - Support Vector Machine (SVM)
@@ -55,6 +56,7 @@ The current Streamlit application uses Logistic Regression, while the standalone
 | Target variable | Diagnosis |
 | Training split | 80% |
 | Testing split | 20% |
+| Dataset file | data.csv |
 
 ### Target Classes
 
@@ -70,7 +72,7 @@ The current Streamlit application uses Logistic Regression, while the standalone
 5. Target label encoding
 6. Exploratory data analysis
 7. Training and testing split
-8. Feature standardization
+8. Feature standardization using StandardScaler
 9. Model training
 10. Model evaluation
 11. Classification demonstration
@@ -88,19 +90,34 @@ The current Streamlit application uses Logistic Regression, while the standalone
 
 ### 🏠 Overview
 
-Displays dataset information, classification categories, and model accuracy.
+- Dataset information
+- Classification categories
+- Original and cleaned dataset size
+- Number of input features
+- Model accuracy
 
 ### 📊 Data Analysis
 
-Provides dataset previews, missing value analysis, diagnosis distribution, correlation analysis, and feature distribution.
+- Dataset preview
+- Missing value analysis
+- Diagnosis distribution
+- Bar chart and pie chart visualization
+- Correlation analysis
+- Feature distribution
 
 ### 🤖 Model Training
 
-Displays model performance metrics, accuracy visualizations, and confusion matrices.
+- Model performance evaluation
+- Training and testing accuracy
+- Performance metric visualization
+- Confusion matrix visualization
 
 ### 🔮 Prediction
 
-Allows users to explore model predictions using dataset samples or manually entered feature values for educational demonstrations.
+- Manual input of 30 tumor measurements
+- Dataset sample selection
+- Benign or malignant classification demonstration
+- Model probability visualization
 
 ## 📁 Project Structure
 
@@ -108,6 +125,7 @@ Allows users to explore model predictions using dataset samples or manually ente
 Breast-Cancer-Classification/
 ├── app.py
 ├── project.py
+├── data.csv
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
@@ -118,51 +136,102 @@ Breast-Cancer-Classification/
     └── prediction.png
 ```
 
-Note: The `data.csv` file is required to run the application but is not included in this repository.
+## 📄 File Description
+
+| File | Description |
+|---|---|
+| app.py | Interactive Streamlit web application |
+| project.py | Standalone machine learning training and analysis |
+| data.csv | Breast cancer classification dataset |
+| requirements.txt | Required Python libraries |
+| README.md | Project documentation |
+| .gitignore | Files excluded from Git version control |
+| screenshots/ | Application screenshots |
 
 ## 🚀 Installation and Usage
 
-### 1. Install Dependencies
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/Breast-Cancer-Classification.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Breast-Cancer-Classification
+```
+
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Prepare the Dataset
-
-- Obtain the dataset from its original source.
-- Rename the dataset to `data.csv`.
-- Place it in the same directory as `app.py` and `project.py`.
-
-### 3. Run the Streamlit Application
+### 4. Run the Streamlit Application
 
 ```bash
 streamlit run app.py
 ```
 
-### 4. Run the Standalone Machine Learning Script
+The application will open in your web browser.
+
+Default local URL:
+
+```text
+http://localhost:8501
+```
+
+### 5. Run the Standalone Machine Learning Script
 
 ```bash
 python project.py
 ```
 
+Ensure that `data.csv` is present in the same directory as `app.py` and `project.py`.
+
 ## 📸 Screenshots
 
-### Overview
+### 🏠 Overview
 
 ![Overview](screenshots/overview.png)
 
-### Data Analysis
+### 📊 Data Analysis
 
 ![Data Analysis](screenshots/data-analysis.png)
 
-### Model Training
+### 🤖 Model Training
 
 ![Model Training](screenshots/model-training.png)
 
-### Prediction
+### 🔮 Prediction
 
 ![Prediction](screenshots/prediction.png)
+
+## 📚 Dataset Source
+
+The dataset structure is consistent with the Wisconsin Diagnostic Breast Cancer (WDBC) dataset.
+
+Reference: [UCI Breast Cancer Wisconsin (Diagnostic) Dataset](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic)
+
+The dataset contains numerical features describing cell nuclei characteristics, including:
+
+- Radius
+- Texture
+- Perimeter
+- Area
+- Smoothness
+- Compactness
+- Concavity
+- Concave points
+- Symmetry
+- Fractal dimension
+
+The dataset file is provided as `data.csv`.
+
+### Dataset Licensing
+
+The exact original source and redistribution permissions of the CSV file must be verified before public distribution. Third-party dataset licensing terms apply independently of the project code.
 
 ## 🔮 Future Improvements
 
@@ -171,27 +240,16 @@ python project.py
 - Cross-validation
 - ROC curve and AUC visualization
 - Improved preprocessing pipeline
-- Prevent data leakage during preprocessing
+- Prevention of data leakage
+- Model saving and loading
 - Improved user interface
 - Cloud deployment
-
-## 📚 Dataset Source
-
-The dataset structure is consistent with the Wisconsin Diagnostic Breast Cancer (WDBC) dataset.
-
-Reference: [UCI Breast Cancer Wisconsin (Diagnostic) Dataset](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic)
-
-The exact source of the dataset used in this project and its redistribution permissions have not yet been verified.
-
-Therefore, the `data.csv` file is not included in this repository.
-
-Users must obtain the dataset separately and place it in the project directory before running the application.
 
 ## ⚠️ Disclaimer
 
 This project is developed for educational and research purposes only.
 
-The machine learning model is not clinically validated and must not be used for medical diagnosis, treatment decisions, or as a substitute for professional medical advice.
+The machine learning models are not clinically validated and must not be used for medical diagnosis, treatment decisions, or as a substitute for professional medical advice.
 
 Model predictions and probabilities are intended solely for machine learning demonstrations.
 
@@ -199,10 +257,12 @@ Model predictions and probabilities are intended solely for machine learning dem
 
 A software license has not yet been added to this repository.
 
-The original project code is intended to be released under the MIT License in the future.
-
 Third-party datasets are subject to their respective licensing terms.
 
 ## ⭐ Support
 
 If you find this project useful, consider giving the repository a star on GitHub.
+
+---
+
+Made with Python, Machine Learning, and Streamlit.
